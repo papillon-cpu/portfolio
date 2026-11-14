@@ -138,7 +138,7 @@ async function open(path, opts = {}) {
       const overflow = document.documentElement.scrollWidth - document.documentElement.clientWidth;
       return { overlap, overflow, proof: !!document.querySelector(".hero__proof"), visible: items.filter((b) => b.width > 0).length };
     });
-    check(`Хаб ${w}x${hgt}: нет лишней строки и горизонтального скролла, четыре работы на месте`, r.overflow <= 2 && !r.proof && r.visible === 4, JSON.stringify(r));
+    check(`Хаб ${w}x${hgt}: нет лишней строки и горизонтального скролла, пять работ на месте`, r.overflow <= 2 && !r.proof && r.visible === 5, JSON.stringify(r));
     await ctx.close();
   }
 }
@@ -147,7 +147,7 @@ async function open(path, opts = {}) {
 {
   const { ctx, page, errs } = await open("/");
   const hrefs = await page.$$eval(".card3d", (as) => as.map((a) => a.getAttribute("href")));
-  check("Хаб: четыре работы на полке", hrefs.length === 4, hrefs.join(", "));
+  check("Хаб: пять работ на полке", hrefs.length === 5, hrefs.join(", "));
   check("Хаб: раздела «Работы» и жёлтой строки больше нет", (await page.locator("#works.section, .ticker, .tab").count()) === 0);
   for (const h of hrefs) {
     const r = await page.request.get(BASE + "/" + h);

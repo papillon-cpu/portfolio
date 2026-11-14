@@ -87,8 +87,8 @@ test("фото: у каждой картинки есть запись об ав
   }
 });
 
-test("сайт: все четыре работы отмечены как демонстрационные", () => {
-  for (const w of ["taganay-expedition", "belogorye", "meridian", "assistant"]) {
+test("сайт: все пять работ отмечены как демонстрационные", () => {
+  for (const w of ["taganay-expedition", "belogorye", "meridian", "assistant", "forma-barber"]) {
     const s = text(path.join(SITE, "works", w, "index.html"));
     assert.match(s, /[Дд]емо/, w);
   }
@@ -115,7 +115,7 @@ test("хаб: нет жёлтой бегущей строки и дублиру�
   const hub = text(path.join(SITE, "index.html"));
   assert.doesNotMatch(hub, /class="ticker"|id="works" *>s*<h2|data-filter=/);
   assert.match(hub, /id="theme"/);
-  assert.equal((hub.match(/class="card3d"/g) || []).length, 4);
+  assert.equal((hub.match(/class="card3d"/g) || []).length, 5);
 });
 
 test("помощник: палитра «хвоя и мята», лаймового акцента не осталось", () => {

@@ -14,6 +14,7 @@ const pages = [
   ["belogorye", "/works/belogorye/index.html", "cover-belogorye.jpg"],
   ["meridian", "/works/meridian/index.html", "cover-meridian.jpg"],
   ["assistant", "/works/assistant/index.html", "cover-assistant.jpg"],
+  ["forma-barber", "/works/forma-barber/index.html", "cover-forma-barber.jpg"],
   ["credits", "/credits.html", null],
 ];
 
